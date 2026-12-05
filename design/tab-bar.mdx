@@ -1,0 +1,73 @@
+---
+title: "Панель вкладок"
+description: "Нижняя навигация с эффектом жидкого стекла в форме скруглённого прямоугольника"
+---
+
+Панель вкладок закреплена внизу экрана. Она имеет форму прямоугольника с полностью скруглёнными боковыми краями (капсула) и эффект жидкого стекла: контент под панелью виден размытым, а сама панель полупрозрачная, со светлым бликом по верхней кромке. Активная вкладка подсвечивается плавающей стеклянной «каплей», которая скользит при переключении.
+
+Нажмите на вкладки, чтобы увидеть переключение:
+
+<GlassTabBar />
+
+<Note>
+  Названия вкладок в демо условные. Замените их на разделы вашего приложения.
+</Note>
+
+## Параметры стекла
+
+| Свойство | Значение в демо | Назначение |
+|---|---|---|
+| `backdrop-filter` | `blur(24px) saturate(180%)` | Размытие и насыщенность контента под панелью |
+| `background` | `rgba(255,255,255,0.14)` | Полупрозрачная заливка |
+| `border` | `1px solid rgba(255,255,255,0.35)` | Тонкая светлая кромка |
+| `border-radius` | `999px` | Скругление боковых краёв до полукруга |
+| `box-shadow` | внутренний блик сверху и мягкая тень снизу | Объём стекла |
+
+## Пример CSS
+
+```css
+.tab-bar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+```
+
+export const GlassTabBar = () => {
+  const tabs = [
+    { label: "Главная", icon: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" },
+    { label: "Поиск", icon: "M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zm5.5 12.5L21 21" },
+    { label: "Библиотека", icon: "M5 4v16M10 4v16M15 5l4 15" },
+    { label: "Профиль", icon: "M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zm-7 9c0-4 3-6 7-6s7 2 7 6" },
+  ];
+  const [active, setActive] = useState(0);
+  return (
+    <div className="not-prose" style={{ position: "relative", width: "100%", height: 340, borderRadius: 24, overflow: "hidden", background: "#0b0b12" }}>
+      <div style={{ position: "absolute", width: 220, height: 220, borderRadius: "50%", background: "#22c55e", left: "8%", top: 30, filter: "blur(10px)", opacity: 0.85 }} />
+      <div style={{ position: "absolute", width: 260, height: 260, borderRadius: "50%", background: "#8b5cf6", right: "5%", top: 90, filter: "blur(10px)", opacity: 0.85 }} />
+      <div style={{ position: "absolute", width: 180, height: 180, borderRadius: "50%", background: "#f97316", left: "40%", bottom: -40, filter: "blur(8px)", opacity: 0.9 }} />
+      <div style={{ position: "absolute", left: 20, top: 20, color: "#fff", fontSize: 22, fontWeight: 700 }}>{tabs[active].label}</div>
+      <div style={{ position: "absolute", left: 16, right: 16, bottom: 18, maxWidth: 460, margin: "0 auto", padding: 6, borderRadius: 999, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.35)", backdropFilter: "blur(24px) saturate(180%)", WebkitBackdropFilter: "blur(24px) saturate(180%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 30px rgba(0,0,0,0.35)" }}>
+        <div style={{ position: "absolute", top: 6, bottom: 6, left: `calc(6px + ${active} * (100% - 12px) / 4)`, width: "calc((100% - 12px) / 4)", borderRadius: 999, background: "rgba(255,255,255,0.22)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6)", transition: "left 0.35s cubic-bezier(.3,1.4,.5,1)" }} />
+        {tabs.map((tab, i) => (
+          <button key={tab.label} type="button" aria-label={tab.label} onClick={() => setActive(i)} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "8px 0", border: "none", background: "transparent", cursor: "pointer", color: i === active ? "#fff" : "rgba(255,255,255,0.65)", font: "inherit", fontSize: 11, fontWeight: i === active ? 600 : 500, minWidth: 0 }}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={tab.icon} /></svg>
+            <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>{tab.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
